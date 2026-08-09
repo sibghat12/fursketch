@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Fursketch illustration">
+  <rect width="800" height="1000" fill="#F1ECE4"/>
+  <circle cx="400" cy="430" r="300" fill="#C08552" opacity=".18"/>
+  <path d="M242.5 745.0 C253.0 587.5 316.0 530.8 400 530.8 C484.0 530.8 547.0 587.5 557.5 745.0 Z" fill="#2B2724" opacity="0.92"/>
+  <path d="M276.1 348.1 C213.1 224.2 242.5 167.5 299.2 224.2 C324.4 262.0 318.1 312.4 276.1 348.1 Z" fill="#2B2724" opacity="1.0"/>
+  <path d="M523.9 348.1 C586.9 224.2 557.5 167.5 500.8 224.2 C475.6 262.0 481.9 312.4 523.9 348.1 Z" fill="#2B2724" opacity="1.0"/>
+  <ellipse cx="400" cy="430" rx="157.5" ry="170.1" fill="#2B2724" opacity="1.0"/>
+  <ellipse cx="400" cy="522.4" rx="88.2" ry="67.2" fill="#C08552"/>
+  <path d="M372.7 484.6 h54.6 a16.8 16.8 0 0 1 -27.3 31.5 a16.8 16.8 0 0 1 -27.3 -31.5 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="334.9" cy="402.7" r="13.7" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="465.1" cy="402.7" r="13.7" fill="#FFFFFF" opacity=".92"/>
+  <path d="M400 518.2 q-21.0 25.2 -42.0 4.2" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M400 518.2 q21.0 25.2 42.0 4.2" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="5.2" stroke-linecap="round"/>
+</svg>

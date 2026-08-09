@@ -1,0 +1,49 @@
+# ===================================================================
+#  Fursketch — Apache configuration (works on standard cPanel hosting)
+# ===================================================================
+
+Options -Indexes
+
+DirectoryIndex index.php index.html
+
+# ---- Block direct access to code and data folders -------------------
+RedirectMatch 404 ^/(config|includes|sql|tools|data|downloads)(/|$)
+
+# ---- Never execute PHP inside the upload folders --------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Uncomment the two lines below once you have an SSL certificate (free in cPanel > SSL/TLS Status)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Tidy URLs:  /shop  ->  /shop.php     /illustration/my-slug -> /product.php?slug=my-slug
+  RewriteRule ^illustration/([A-Za-z0-9\-]+)/?$ product.php?slug=$1 [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([A-Za-z0-9\-]+)/?$ $1.php [L,QSA]
+</IfModule>
+
+# ---- Sensible caching for static files ------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/jpeg    "access plus 1 month"
+  ExpiresByType image/png     "access plus 1 month"
+  ExpiresByType image/webp    "access plus 1 month"
+  ExpiresByType text/css      "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---- Hide dot files -------------------------------------------------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# ---- Custom error pages --------------------------------------------
+ErrorDocument 404 /404.php

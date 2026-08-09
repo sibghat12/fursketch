@@ -1,0 +1,96 @@
+name: Deploy to cPanel
+
+# Every push to main: check the PHP for syntax errors, then upload the
+# changed files to the hosting account over FTPS.
+#
+# Nothing on the server that holds live data is ever touched — see the
+# exclude list below. Set the four secrets in:
+#   GitHub repo → Settings → Secrets and variables → Actions → New repository secret
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you run a deploy by hand from the Actions tab
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. Refuse to deploy broken PHP
+  # ------------------------------------------------------------------
+  check:
+    name: Check PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Lint every PHP file
+        run: |
+          set -e
+          fail=0
+          while IFS= read -r file; do
+            if ! php -l "$file" > /dev/null 2>&1; then
+              echo "::error file=$file::PHP syntax error"
+              php -l "$file" || true
+              fail=1
+            fi
+          done < <(find . -name '*.php' -not -path './.git/*')
+          if [ "$fail" -ne 0 ]; then
+            echo "Deployment stopped — fix the syntax errors above."
+            exit 1
+          fi
+          echo "All PHP files parsed cleanly."
+
+      - name: Check the schema file is present
+        run: test -f sql/fursketch.sql
+
+  # ------------------------------------------------------------------
+  # 2. Upload to the hosting account
+  # ------------------------------------------------------------------
+  deploy:
+    name: Upload to cPanel
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: FTP deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server:      ${{ secrets.FTP_SERVER }}
+          username:    ${{ secrets.FTP_USERNAME }}
+          password:    ${{ secrets.FTP_PASSWORD }}
+          server-dir:  ${{ secrets.FTP_SERVER_DIR }}
+          protocol:    ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          port:        ${{ secrets.FTP_PORT || 21 }}
+          timeout:     120000
+          log-level:   minimal
+
+          # ------------------------------------------------------------
+          # NEVER send or delete these on the server.
+          # They hold live settings, customer photos and paid artwork.
+          # ------------------------------------------------------------
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            config/config.php
+            uploads/**
+            downloads/**
+            data/**
+            install.php
+            tools/**
+            *.md
+            .gitignore
+            .editorconfig
+
+      - name: Done
+        run: echo "Deployed ${{ github.sha }} to production."

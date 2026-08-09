@@ -1,0 +1,24 @@
+# Live settings — never commit credentials
+config/config.php
+
+# Local test database
+data/
+
+# Customer data and paid artwork live on the server only
+uploads/previews/*
+uploads/commissions/*
+downloads/*
+!uploads/previews/.gitkeep
+!uploads/commissions/.gitkeep
+!downloads/.gitkeep
+!downloads/.htaccess
+
+# Deploy state
+.ftp-deploy-sync-state.json
+
+# Junk
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Fursketch illustration">
+  <rect width="800" height="1000" fill="#F5EFE6"/>
+  <rect x="84" y="190" width="192" height="300" fill="#F1ECE4" stroke="#00000012"/>
+  <path d="M130.4 297.2 C105.2 247.7 117.0 225.0 139.7 247.7 C149.8 262.8 147.2 283.0 130.4 297.2 Z" fill="#2B2724" opacity="1.0"/>
+  <path d="M229.6 297.2 C254.8 247.7 243.0 225.0 220.3 247.7 C210.2 262.8 212.8 283.0 229.6 297.2 Z" fill="#2B2724" opacity="1.0"/>
+  <ellipse cx="180" cy="330" rx="63.0" ry="68.0" fill="#2B2724" opacity="1.0"/>
+  <ellipse cx="180" cy="367.0" rx="35.3" ry="26.9" fill="#C08552"/>
+  <path d="M169.1 351.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="154.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="206.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M180 365.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M180 365.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <rect x="304" y="190" width="192" height="300" fill="#E9EDE8" stroke="#00000012"/>
+  <path d="M350.4 297.2 C325.2 247.7 337.0 225.0 359.7 247.7 C369.8 262.8 367.2 283.0 350.4 297.2 Z" fill="#25302A" opacity="1.0"/>
+  <path d="M449.6 297.2 C474.8 247.7 463.0 225.0 440.3 247.7 C430.2 262.8 432.8 283.0 449.6 297.2 Z" fill="#25302A" opacity="1.0"/>
+  <ellipse cx="400" cy="330" rx="63.0" ry="68.0" fill="#25302A" opacity="1.0"/>
+  <ellipse cx="400" cy="367.0" rx="35.3" ry="26.9" fill="#7E9B76"/>
+  <path d="M389.1 351.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="374.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="426.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M400 365.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M400 365.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <rect x="524" y="190" width="192" height="300" fill="#F4ECE4" stroke="#00000012"/>
+  <path d="M570.4 297.2 C545.2 247.7 557.0 225.0 579.7 247.7 C589.8 262.8 587.2 283.0 570.4 297.2 Z" fill="#32241B" opacity="1.0"/>
+  <path d="M669.6 297.2 C694.8 247.7 683.0 225.0 660.3 247.7 C650.2 262.8 652.8 283.0 669.6 297.2 Z" fill="#32241B" opacity="1.0"/>
+  <ellipse cx="620" cy="330" rx="63.0" ry="68.0" fill="#32241B" opacity="1.0"/>
+  <ellipse cx="620" cy="367.0" rx="35.3" ry="26.9" fill="#B4643A"/>
+  <path d="M609.1 351.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="594.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="646.0" cy="319.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M620 365.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M620 365.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <rect x="84" y="510" width="192" height="300" fill="#EBEDF1" stroke="#00000012"/>
+  <path d="M130.4 617.2 C105.2 567.7 117.0 545.0 139.7 567.7 C149.8 582.8 147.2 603.0 130.4 617.2 Z" fill="#222A33" opacity="1.0"/>
+  <path d="M229.6 617.2 C254.8 567.7 243.0 545.0 220.3 567.7 C210.2 582.8 212.8 603.0 229.6 617.2 Z" fill="#222A33" opacity="1.0"/>
+  <ellipse cx="180" cy="650" rx="63.0" ry="68.0" fill="#222A33" opacity="1.0"/>
+  <ellipse cx="180" cy="687.0" rx="35.3" ry="26.9" fill="#6B7F99"/>
+  <path d="M169.1 671.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="154.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="206.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M180 685.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M180 685.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <rect x="304" y="510" width="192" height="300" fill="#F5EFE6" stroke="#00000012"/>
+  <path d="M350.4 617.2 C325.2 567.7 337.0 545.0 359.7 567.7 C369.8 582.8 367.2 603.0 350.4 617.2 Z" fill="#2E2620" opacity="1.0"/>
+  <path d="M449.6 617.2 C474.8 567.7 463.0 545.0 440.3 567.7 C430.2 582.8 432.8 603.0 449.6 617.2 Z" fill="#2E2620" opacity="1.0"/>
+  <ellipse cx="400" cy="650" rx="63.0" ry="68.0" fill="#2E2620" opacity="1.0"/>
+  <ellipse cx="400" cy="687.0" rx="35.3" ry="26.9" fill="#A8763E"/>
+  <path d="M389.1 671.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="374.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="426.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M400 685.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M400 685.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <rect x="524" y="510" width="192" height="300" fill="#EEEBEC" stroke="#00000012"/>
+  <path d="M570.4 617.2 C545.2 567.7 557.0 545.0 579.7 567.7 C589.8 582.8 587.2 603.0 570.4 617.2 Z" fill="#2B2429" opacity="1.0"/>
+  <path d="M669.6 617.2 C694.8 567.7 683.0 545.0 660.3 567.7 C650.2 582.8 652.8 603.0 669.6 617.2 Z" fill="#2B2429" opacity="1.0"/>
+  <ellipse cx="620" cy="650" rx="63.0" ry="68.0" fill="#2B2429" opacity="1.0"/>
+  <ellipse cx="620" cy="687.0" rx="35.3" ry="26.9" fill="#8E6B7E"/>
+  <path d="M609.1 671.8 h21.8 a6.7 6.7 0 0 1 -10.9 12.6 a6.7 6.7 0 0 1 -10.9 -12.6 Z" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="594.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <circle cx="646.0" cy="639.1" r="5.5" fill="#FFFFFF" opacity=".92"/>
+  <path d="M620 685.3 q-8.4 10.1 -16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M620 685.3 q8.4 10.1 16.8 1.7" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,40 @@
+# Alternative deployment method: cPanel's built-in Git Version Control.
+#
+# Use this INSTEAD of the GitHub Action if you would rather have cPanel pull
+# from GitHub than have GitHub push to cPanel.
+#
+#   cPanel → Git™ Version Control → Create
+#     Clone URL:  https://github.com/YOURNAME/fursketch.git
+#     Repository Path:  /home/YOURCPANELUSER/repositories/fursketch
+#   Then: Manage → Pull or Deploy → Update from Remote → Deploy HEAD Commit
+#
+# IMPORTANT: change the two paths below to your real cPanel username and
+# document root before using this.
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/YOURCPANELUSER/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+
+    # application code
+    - /bin/cp -R  admin      $DEPLOYPATH
+    - /bin/cp -R  api        $DEPLOYPATH
+    - /bin/cp -R  assets     $DEPLOYPATH
+    - /bin/cp -R  includes   $DEPLOYPATH
+    - /bin/cp -R  templates  $DEPLOYPATH
+    - /bin/cp -R  sql        $DEPLOYPATH
+    - /bin/cp     *.php      $DEPLOYPATH
+    - /bin/cp     .htaccess  $DEPLOYPATH
+    - /bin/cp     robots.txt $DEPLOYPATH
+
+    # make sure the folders that hold live data exist, but never overwrite them
+    - /bin/mkdir -p $DEPLOYPATH/uploads/previews
+    - /bin/mkdir -p $DEPLOYPATH/uploads/commissions
+    - /bin/mkdir -p $DEPLOYPATH/downloads
+    - /bin/chmod 755 $DEPLOYPATH/uploads $DEPLOYPATH/uploads/previews $DEPLOYPATH/uploads/commissions $DEPLOYPATH/downloads
+
+    # config/config.php is deliberately NOT copied — the live one stays put
+    - /bin/mkdir -p $DEPLOYPATH/config
+    - /bin/cp config/config.sample.php $DEPLOYPATH/config/
+    - /bin/cp config/.htaccess         $DEPLOYPATH/config/
