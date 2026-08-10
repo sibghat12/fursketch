@@ -17,10 +17,14 @@ $pageDesc  = $pageDesc  ?? 'Hand-drawn dog illustrations as instant digital down
 <link rel="icon" href="<?= url('assets/img/favicon.svg') ?>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
 </head>
 <body>
+
+<div class="announcement">
+  <strong>New</strong> — Watercolour edition just added · Free proofs on every custom portrait
+</div>
 
 <header class="site-header">
   <div class="container header-inner">

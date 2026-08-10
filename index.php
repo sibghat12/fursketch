@@ -13,17 +13,11 @@ $latest = all(
       WHERE p.is_active = 1
       ORDER BY p.created_at DESC LIMIT 8'
 );
-$categories  = all('SELECT * FROM categories ORDER BY sort_order');
+$categories  = all('SELECT * FROM categories ORDER BY sort_order LIMIT 4');
 $totalPieces = (int) scalar('SELECT COUNT(*) FROM products WHERE is_active = 1');
+$firstProduct = $featured[0] ?? ($latest[0] ?? null);
 
-/* Wall + IG use the same product pool since we do not have separate customer photos yet. */
-$wallShots = all(
-    'SELECT preview_image, title FROM products
-      WHERE is_active = 1 AND preview_image IS NOT NULL
-      ORDER BY is_featured DESC, created_at DESC LIMIT 6'
-);
-
-/* Static, curated testimonials. Edit the array to change names / quotes. */
+/* Static, curated testimonials. */
 $testimonials = [
     [
         'quote'   => 'It arrived within minutes of paying. Printed it at A3 and it looks like an original painting — Mum cried when she opened the frame.',
@@ -45,87 +39,55 @@ $testimonials = [
     ],
 ];
 
+/* Map each category slug to a lifestyle backdrop for the category tiles.
+   Falls back to a generic backdrop if the slug isn't known. */
+$catImages = [
+    'line-portraits' => 'assets/img/lifestyle/single-frame.jpg',
+    'watercolour'    => 'assets/img/lifestyle/workspace.jpg',
+    'breed-studies'  => 'assets/img/lifestyle/dog-window.jpg',
+    'printable-sets' => 'assets/img/lifestyle/gallery-wall.jpg',
+];
+
 $pageTitle = SITE_NAME . ' — ' . setting('site_tagline', 'Hand-drawn dog illustrations');
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <p class="eyebrow">A small illustration studio · Est. 2024</p>
-      <h1 class="display">
-        Dog portraits, <em>drawn by hand</em>, delivered by email.
-      </h1>
-      <p class="lead mt-24"><?= e(setting('hero_text', 'A small studio of considered line work and quiet colour. Instant digital downloads, plus custom portraits of your own dog.')) ?></p>
+<!-- ================= HERO — full-bleed image, dark overlay ================= -->
+<section class="hero-full">
+  <div class="hero-full-image">
+    <img src="<?= url('assets/img/lifestyle/hero.jpg') ?>" alt="A framed illustration caught in evening light">
+  </div>
+  <div class="container hero-full-content">
+    <p class="eyebrow">Illustration studio · Est. 2024</p>
+    <h1 class="display">
+      Dogs, drawn <em>slowly</em>, delivered by email.
+    </h1>
+    <p class="lead">
+      A small studio of considered watercolour and line work.
+      Instant digital downloads, plus signed custom portraits of your own dog.
+    </p>
 
-      <div class="star-line mt-24">
-        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-        <span class="star-line-text">1,200+ happy pet parents since 2024</span>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn" href="<?= url('shop.php') ?>">Browse illustrations</a>
-        <a class="btn btn-outline" href="<?= url('custom.php') ?>">Commission your dog →</a>
-      </div>
-
-      <div class="hero-badges">
-        <div class="hero-badge">
-          <span class="hero-badge-icon">✓</span>
-          <div>
-            <strong>Free proofs</strong>
-            <span>on custom portraits</span>
-          </div>
-        </div>
-        <div class="hero-badge">
-          <span class="hero-badge-icon">↓</span>
-          <div>
-            <strong>Instant download</strong>
-            <span>arrives the moment you pay</span>
-          </div>
-        </div>
-        <div class="hero-badge">
-          <span class="hero-badge-icon">◇</span>
-          <div>
-            <strong>Print-ready</strong>
-            <span>300 dpi, up to A2</span>
-          </div>
-        </div>
-      </div>
+    <div class="hero-full-actions">
+      <a class="btn btn-primary" href="<?= url('shop.php') ?>">Browse the shop</a>
+      <a class="btn" href="<?= url('custom.php') ?>">Commission a portrait →</a>
     </div>
 
-    <div class="hero-art-wrap">
-      <div class="hero-art">
-        <img src="<?= url($wallShots[0]['preview_image'] ?? 'assets/img/hero.svg') ?>" alt="A Fursketch dog illustration" width="800" height="1000">
-      </div>
-      <div class="hero-art-tag">
-        <span class="hero-art-tag-eyebrow">Latest release</span>
-        <span class="hero-art-tag-title"><?= e($wallShots[0]['title'] ?? 'Watercolour portrait') ?></span>
-      </div>
-      <div class="hero-sticker">Hand-drawn<br>since 2024</div>
+    <div class="hero-badge-row">
+      <span>Instant download</span>
+      <span>300 dpi, print-ready to A2</span>
+      <span>Free proofs on every commission</span>
+      <span>1,200+ pet parents since 2024</span>
     </div>
   </div>
 </section>
 
-<!-- ================= TRUST STRIP ================= -->
-<section class="trust-strip">
-  <div class="container trust-strip-inner">
-    <div class="trust-strip-item">
-      <strong><?= max($totalPieces, 8) ?>+</strong>
-      <span>original illustrations</span>
-    </div>
-    <div class="trust-strip-item">
-      <strong>1,200+</strong>
-      <span>pet parents served</span>
-    </div>
-    <div class="trust-strip-item">
-      <strong>5–10 days</strong>
-      <span>for a custom portrait</span>
-    </div>
-    <div class="trust-strip-item">
-      <strong>100%</strong>
-      <span>satisfaction guarantee</span>
-    </div>
+<!-- ================= CREDENTIALS strip ================= -->
+<section class="credentials">
+  <div class="container credentials-inner">
+    <span class="stars">★★★★★</span>
+    <span>4.9 average from 380+ reviews</span>
+    <span>1,200+ portraits drawn</span>
+    <span>Shipped as files, framed by you</span>
   </div>
 </section>
 
@@ -134,10 +96,10 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <div>
+      <div class="section-head-copy">
         <p class="eyebrow mb-0">Best sellers</p>
         <h2 class="h2">Loved this month</h2>
-        <p class="lead mt-16">The four pieces most people took home. Each one prints beautifully at A4 through A2 and arrives seconds after checkout.</p>
+        <p class="lead mt-16">The four pieces most people took home. Each prints beautifully at A4 through A2 and arrives the moment you check out.</p>
       </div>
       <a class="link-underline small" href="<?= url('shop.php') ?>">View everything →</a>
     </div>
@@ -151,8 +113,96 @@ require __DIR__ . '/includes/header.php';
 </section>
 <?php endif; ?>
 
-<!-- ================= HOW IT WORKS ================= -->
+<!-- ================= EDITORIAL SPLIT — meet the artist ================= -->
 <section class="section section-alt">
+  <div class="container split">
+    <div class="split-image split-image-tall">
+      <img src="<?= url('assets/img/lifestyle/workspace.jpg') ?>" alt="Watercolour palette, brushes and paper on a studio bench">
+    </div>
+    <div class="split-body">
+      <p class="eyebrow">Inside the studio</p>
+      <h2 class="h1">One studio, one pencil, one very patient terrier.</h2>
+      <p class="lead mt-24"><?= e(setting('about_text', 'Fursketch began with one scruffy terrier and a sketchbook. Every illustration is drawn by hand, then finished digitally so it prints beautifully at any size.')) ?></p>
+      <p class="mt-16" style="color:var(--ink-2)">Every piece begins on paper before it becomes a file. Custom portraits go through a proof step so you can steer the drawing before it is finalised — nothing is charged until you are happy with the result.</p>
+
+      <div class="split-stats">
+        <div>
+          <strong>1,200+</strong>
+          <span>Portraits drawn</span>
+        </div>
+        <div>
+          <strong>4.9<span class="stars stars-sm" style="margin-left:6px">★★★★★</span></strong>
+          <span>Average rating</span>
+        </div>
+        <div>
+          <strong>5&ndash;10<span style="font-size:.7em;color:var(--muted);margin-left:6px">days</span></strong>
+          <span>Turnaround, average</span>
+        </div>
+      </div>
+
+      <div class="hero-full-actions">
+        <a class="btn" href="<?= url('about.php') ?>">Read the studio story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIVIDER — brush texture with italic quote ================= -->
+<section class="divider-band">
+  <img src="<?= url('assets/img/lifestyle/brush.jpg') ?>" alt="A watercolour brush bleeding into paper">
+  <p class="divider-band-text">
+    &ldquo;Every dog gets the same brush, the same paper, and about as long as it takes to make a good cup of tea.&rdquo;
+  </p>
+</section>
+
+<!-- ================= CATEGORY TILES with lifestyle backdrops ================= -->
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <p class="eyebrow mb-0">The collections</p>
+        <h2 class="h2">Browse by feel</h2>
+      </div>
+      <a class="link-underline small" href="<?= url('shop.php') ?>">All illustrations →</a>
+    </div>
+  </div>
+  <div class="cat-tiles">
+    <?php foreach ($categories as $cat):
+      $img = $catImages[$cat['slug']] ?? 'assets/img/lifestyle/gallery-wall.jpg';
+    ?>
+      <a class="cat-tile" href="<?= url('shop.php?category=' . urlencode($cat['slug'])) ?>">
+        <img src="<?= url($img) ?>" alt="<?= e($cat['name']) ?> collection">
+        <span class="cat-tile-label">
+          <span><?= e($cat['name']) ?></span>
+          <span class="cat-tile-arrow">→</span>
+        </span>
+      </a>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<!-- ================= WALL BANNER — gallery wall backdrop with CTA ================= -->
+<?php if ($firstProduct): ?>
+<section class="wall">
+  <div class="wall-bg">
+    <img src="<?= url('assets/img/lifestyle/gallery-wall.jpg') ?>" alt="Framed prints on a wall">
+  </div>
+  <div class="container wall-content">
+    <p class="eyebrow">On the wall</p>
+    <h2 class="h1">In the homes of a<br>thousand-odd dog people.</h2>
+    <p class="lead mt-24" style="max-width:52ch">
+      Files download at 300 dpi so they print sharp anywhere from A5 up to A2.
+      Frame the way you like, in a room you love.
+    </p>
+    <div class="hero-full-actions">
+      <a class="btn btn-primary" href="<?= url('shop.php') ?>">Choose an illustration</a>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section">
   <div class="container">
     <div class="center" style="margin-bottom:64px">
       <p class="eyebrow">How it works</p>
@@ -171,68 +221,17 @@ require __DIR__ . '/includes/header.php';
       </div>
       <div class="step reveal">
         <h3>Download and print</h3>
-        <p>A private download link arrives by email straight away. Files are 300 dpi and print beautifully up to A2.</p>
+        <p>A private link arrives by email straight away. Files are 300 dpi and print beautifully up to A2.</p>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ================= MEET THE ARTIST ================= -->
-<section class="section">
-  <div class="container artist-grid">
-    <div class="artist-card">
-      <div class="artist-card-mono">F</div>
-      <div class="artist-card-body">
-        <span class="artist-card-name">Fursketch Studio</span>
-        <span class="artist-card-role">Founder &amp; illustrator</span>
-      </div>
-      <div class="artist-card-stats">
-        <div><strong>1,200+</strong><span>portraits drawn</span></div>
-        <div><strong>4.9<span class="stars stars-sm" style="margin-left:6px">★★★★★</span></strong><span>average rating</span></div>
-      </div>
-    </div>
-
-    <div>
-      <p class="eyebrow">Meet the artist</p>
-      <h2 class="h2">One studio, one pencil, one very patient terrier.</h2>
-      <p class="lead mt-24"><?= e(setting('about_text', 'Fursketch began with one scruffy terrier and a sketchbook. Every illustration is drawn by hand, then finished digitally so it prints beautifully at any size.')) ?></p>
-      <p class="mt-16" style="color:var(--ink-2)">Every piece in the shop starts on paper before it becomes a file. Custom portraits go through a proof step so you can steer the drawing before it is finalised — nothing is charged until you are happy.</p>
-      <div class="hero-actions">
-        <a class="btn btn-outline" href="<?= url('about.php') ?>">Read the studio story</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ON THE WALL ================= -->
-<?php if (count($wallShots) >= 3): ?>
-<section class="section section-alt">
-  <div class="container">
-    <div class="center" style="margin-bottom:56px">
-      <p class="eyebrow">On the wall</p>
-      <h2 class="h2">In the homes of a thousand-odd dog people</h2>
-      <p class="lead mt-16" style="margin-left:auto;margin-right:auto">A quick look at how Fursketch prints sit once they are framed and hung. Tag <strong>#fursketch</strong> on Instagram to appear here.</p>
-    </div>
-
-    <div class="wall-grid">
-      <?php foreach (array_slice($wallShots, 0, 3) as $i => $shot): ?>
-        <figure class="frame frame-<?= $i + 1 ?>">
-          <div class="frame-inner">
-            <img src="<?= url($shot['preview_image']) ?>" alt="<?= e($shot['title']) ?> hung in a customer's home">
-          </div>
-          <figcaption><?= e($shot['title']) ?></figcaption>
-        </figure>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
 
 <!-- ================= TESTIMONIALS ================= -->
-<section class="section">
+<section class="section section-alt">
   <div class="container">
     <div class="section-head">
-      <div>
+      <div class="section-head-copy">
         <p class="eyebrow mb-0">Kind words</p>
         <h2 class="h2">What buyers have written</h2>
       </div>
@@ -258,10 +257,11 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ================= LATEST DRAWINGS ================= -->
-<section class="section-tight">
+<?php if ($latest): ?>
+<section class="section">
   <div class="container">
     <div class="section-head">
-      <div>
+      <div class="section-head-copy">
         <p class="eyebrow mb-0">Fresh from the studio</p>
         <h2 class="h2">Latest drawings</h2>
       </div>
@@ -275,27 +275,28 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
+<?php endif; ?>
 
-<!-- ================= CUSTOM PORTRAIT BAND ================= -->
-<section class="section commission-band">
-  <div class="container hero-grid">
-    <div>
+<!-- ================= COMMISSION SPLIT ================= -->
+<section class="section section-alt">
+  <div class="container split">
+    <div class="split-body">
       <p class="eyebrow">Custom portraits</p>
-      <h2 class="h1">Send a photo. Get your dog, drawn.</h2>
-      <p class="lead mt-16"><?= e(setting('commission_intro', 'Send a photo of your dog and I will draw them. Portraits take 5–10 days and arrive as high-resolution files ready to print.')) ?></p>
-      <ul class="trust mt-24" style="padding:0">
-        <li><span class="tick">✓</span> Upload up to three reference photos</li>
-        <li><span class="tick">✓</span> A quote by email within 24 hours, no obligation</li>
-        <li><span class="tick">✓</span> Pay only when you are happy with the price</li>
-        <li><span class="tick">✓</span> Delivered as high-resolution print-ready files</li>
+      <h2 class="h1">Send a photo.<br>Get your dog, drawn.</h2>
+      <p class="lead mt-24"><?= e(setting('commission_intro', 'Send a photo of your dog and I will draw them. Portraits take 5–10 days and arrive as high-resolution files ready to print.')) ?></p>
+      <ul class="trust mt-32" style="padding:0">
+        <li><span class="tick">◆</span> Upload up to three reference photos</li>
+        <li><span class="tick">◆</span> A quote by email within 24 hours, no obligation</li>
+        <li><span class="tick">◆</span> Pay only when you are happy with the price</li>
+        <li><span class="tick">◆</span> Delivered as high-resolution print-ready files</li>
       </ul>
-      <div class="hero-actions">
-        <a class="btn" href="<?= url('custom.php') ?>">Start a commission</a>
+      <div class="hero-full-actions">
+        <a class="btn btn-primary" href="<?= url('custom.php') ?>">Start a commission</a>
         <span class="small muted" style="align-self:center">Usually replied to within a day.</span>
       </div>
     </div>
-    <div class="hero-art commission-art">
-      <img src="<?= url($wallShots[1]['preview_image'] ?? 'assets/img/samples/watercolour-4.png') ?>" alt="Custom dog portrait example">
+    <div class="split-image split-image-tall">
+      <img src="<?= url('assets/img/lifestyle/dog-window.jpg') ?>" alt="A dog looking out through a wooden window frame">
     </div>
   </div>
 </section>
