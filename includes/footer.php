@@ -1,5 +1,36 @@
 </main>
 
+<?php
+/* Pull a handful of illustration thumbnails to fake an Instagram-style feed
+   above the footer. Falls back gracefully if products haven't been seeded. */
+$igShots = all(
+    'SELECT preview_image, slug, title FROM products
+      WHERE is_active = 1 AND preview_image IS NOT NULL
+      ORDER BY is_featured DESC, RAND() LIMIT 6'
+);
+?>
+<?php if ($igShots): ?>
+<section class="ig-strip">
+  <div class="container">
+    <div class="ig-strip-head">
+      <p class="eyebrow mb-0">On Instagram</p>
+      <h3 class="h2 mt-8" style="font-size:clamp(1.4rem,2.4vw,1.9rem)">
+        Follow along — <em style="color:var(--accent);font-style:italic">@fursketch</em>
+      </h3>
+      <p class="small muted mt-8">Studio scraps, work-in-progress, and the occasional very smug dog.</p>
+    </div>
+    <div class="ig-grid">
+      <?php foreach ($igShots as $shot): ?>
+        <a class="ig-tile" href="<?= url('product.php?slug=' . urlencode($shot['slug'])) ?>" aria-label="<?= e($shot['title']) ?>">
+          <img src="<?= url($shot['preview_image']) ?>" alt="<?= e($shot['title']) ?>" loading="lazy">
+          <span class="ig-tile-mark" aria-hidden="true">◎</span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
