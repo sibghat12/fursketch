@@ -22,10 +22,6 @@ $pageDesc  = $pageDesc  ?? 'Hand-drawn dog illustrations as instant digital down
 </head>
 <body>
 
-<div class="announcement">
-  <strong>New</strong> — Watercolour edition just added · Free proofs on every custom portrait
-</div>
-
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="<?= url('index.php') ?>">Fur<span>sketch</span></a>

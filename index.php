@@ -72,28 +72,36 @@ require __DIR__ . '/includes/header.php';
 <section class="value-strip">
   <div class="container value-strip-inner">
     <div class="value-item">
-      <span class="value-item-icon">✓</span>
+      <span class="value-item-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+      </span>
       <div>
         <strong>Instant download</strong>
         <span>Files arrive by email</span>
       </div>
     </div>
     <div class="value-item">
-      <span class="value-item-icon">◆</span>
+      <span class="value-item-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg>
+      </span>
       <div>
         <strong>Print-ready</strong>
         <span>300 dpi up to A2</span>
       </div>
     </div>
     <div class="value-item">
-      <span class="value-item-icon">◎</span>
+      <span class="value-item-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </span>
       <div>
         <strong>Free proofs</strong>
         <span>On every commission</span>
       </div>
     </div>
     <div class="value-item">
-      <span class="value-item-icon">★</span>
+      <span class="value-item-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </span>
       <div>
         <strong>4.9 · 380 reviews</strong>
         <span>1,200+ pet parents</span>
