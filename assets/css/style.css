@@ -7,16 +7,16 @@
 /* ---------- Tokens ---------- */
 :root {
   --bg:         #FFFFFF;
-  --bg-2:       #F6F6F4;
-  --bg-3:       #EFEEEA;
+  --bg-2:       #F7F7F8;   /* cool near-white for alt sections */
+  --bg-3:       #EEEEF0;
 
-  --ink:        #121212;
-  --ink-2:      #4A4A48;
-  --muted:      #8A8A85;
-  --line:       #E8E7E2;
-  --line-soft:  #F1F0EC;
+  --ink:        #111111;
+  --ink-2:      #4A4A4A;
+  --muted:      #8A8A8A;
+  --line:       #E7E7EA;
+  --line-soft:  #F1F1F3;
 
-  --accent:     #1A1A1A;
+  --accent:     #111111;
   --sale:       #B0392A;
 
   --serif:  "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -123,13 +123,41 @@ hr { border: none; border-top: 1px solid var(--line); margin: 48px 0; }
 }
 .link-underline:hover { border-color: var(--ink); }
 
-/* ---------- Announcement bar ---------- */
+/* ---------- Announcement bar (legacy — unused) ---------- */
 .announcement {
   background: var(--ink); color: #fff;
   font-size: .78rem; letter-spacing: .02em;
   text-align: center; padding: 10px 24px;
 }
 .announcement strong { font-weight: 600; margin-right: 6px; }
+
+/* ---------- Top contact bar ---------- */
+.topbar {
+  background: var(--ink); color: #fff;
+  font-size: .78rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 9px 0;
+}
+.topbar-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #fff; letter-spacing: .02em; white-space: nowrap;
+  transition: opacity .2s var(--ease);
+}
+.topbar-item:hover { opacity: .75; }
+.topbar-item svg { flex: none; opacity: .8; }
+.topbar-tagline {
+  color: rgba(255,255,255,.6); font-size: .74rem;
+  letter-spacing: .02em; text-align: center;
+  flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .topbar-inner { gap: 10px; }
+  .topbar-tagline { display: none; }
+  .topbar-item { font-size: .74rem; }
+}
 
 /* ---------- Header ---------- */
 .site-header {
